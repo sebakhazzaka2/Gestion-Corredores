@@ -1,0 +1,215 @@
+  <!--
+  Autores: Sebastian Khazzaka
+  Número de estudiante: 233518
+  Grupo: N1A
+  -->
+
+  <!DOCTYPE html>
+  <html lang="es">
+  <head>   
+    <meta charset="UTF-8">
+    <title>Sitio de Corredores</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+
+  </head>
+
+  <body>
+
+      <header>
+          <h1>Sitio de Corredores</h1>
+          <img src="img/corredores.jpg" alt="Corredores de Uruguay">
+      </header>
+          <div class="botones">
+              <button id="btn-datos">Datos</button>
+              <button id="btn-estadisticas">Estadísticas</button>
+          </div>
+
+
+      <main>
+      <section id="datos">
+          <h2>Datos</h2>
+          <article id="carreras">
+            <h3>Carreras</h3>
+            <form id="form-carreras">
+              <label for="nombre-carrera">Nombre:</label>
+              <input type="text" id="nombre-carrera" name="nombre" required>
+        
+              <label for="departamento">Departamento:</label>
+              <select id="departamento" name="departamento" required>
+                <option value="" disabled selected>Seleccione departamento</option>
+                <option value="1">Montevideo</option>
+                <option value="2">Canelones</option>
+                <option value="3">Maldonado</option>
+                <option value="4">Rocha</option>
+                <option value="5">Treinta y Tres</option>
+                <option value="6">Cerro Largo</option>
+                <option value="7">Rivera</option>
+                <option value="8">Artigas</option>
+                <option value="9">Salto</option>
+                <option value="10">Paysandú</option>
+                <option value="11">Río Negro</option>
+                <option value="12">Soriano</option>
+                <option value="13">Colonia</option>
+                <option value="14">San José</option>
+                <option value="15">Flores</option>
+                <option value="16">Florida</option>
+                <option value="17">Lavalleja</option>
+                <option value="18">Durazno</option>
+                <option value="19">Tacuarembó</option>
+              </select>
+        
+              <label for="fecha-carrera">Fecha:</label>
+              <input type="date" id="fecha-carrera" name="fecha" required>
+        
+              <label for="cupo">Cupo:</label>
+              <input type="number" id="cupo" name="cupo" min="1" max="1000" value="30" required>
+        
+              <button type="submit">Agregar Carrera</button>
+            </form>
+          </article>
+        
+          <!-- Patrocinadores -->
+          <article id="patrocinadores">
+            <h3>Patrocinadores</h3>
+            <form id="form-patrocinadores">
+              <label for="nombre-patrocinador">Nombre:</label>
+              <input type="text" id="nombre-patrocinador" name="nombre" required>
+        
+              <label for="rubro">Rubro:</label>
+              <select id="rubro" name="rubro" required>
+                <option value="" disabled selected>Seleccione rubro</option>
+                <option value="alimenticio">Alimenticio</option>
+                <option value="banco">Banco</option>
+                <option value="bebidas">Bebidas</option>
+                <option value="farmacia">Farmacia</option>
+                <option value="ropa deportiva">Ropa deportiva</option>
+                <option value="estatal">Estatal</option>
+                <option value="general">General</option>
+              </select>
+        
+              <label for="carreras-patrocina">Carreras:</label>
+              <select id="carreras-patrocina" name="carreras" multiple size="10" required>
+                <!-- Opciones dinámicas -->
+              </select>
+        
+              <button type="submit">Agregar/Actualizar Patrocinador</button>
+            </form>
+          </article>
+        
+          <!-- Corredores -->
+          <article id="corredores">
+            <h3>Corredores</h3>
+            <form id="form-corredores">
+              <label for="nombre-corredor">Nombre:</label>
+              <input type="text" id="nombre-corredor" name="nombre" required>
+        
+              <label for="edad-corredor">Edad:</label>
+              <input type="number" id="edad-corredor" name="edad" min="18" required>
+        
+              <label for="cedula-corredor">Cédula:</label>
+              <input type="text" id="cedula-corredor" name="cedula" required>
+        
+              <label for="fecha-ficha">Fecha vencimiento ficha médica:</label>
+              <input type="date" id="fecha-ficha" name="fecha_ficha" required>
+        
+              <fieldset>
+                Tipo de corredor:
+                <label><input type="radio" name="tipo" value="comun" checked> Común</label>
+                <label><input type="radio" name="tipo" value="elite"> Élite</label>
+              </fieldset>
+        
+              <button type="submit">Agregar Corredor</button>
+            </form>
+          </article>
+        
+          <!-- Inscripciones -->
+          <article id="inscripciones">
+            <h3>Inscripciones</h3>
+            <form id="form-inscripciones">
+              <label for="select-corredor">Corredor:</label>
+              <select id="select-corredor" name="corredor" required>
+                <option value="" disabled selected>Seleccione corredor</option>
+                <!-- Opciones dinámicas -->
+              </select>
+        
+              <label for="select-carrera">Carrera:</label>
+              <select id="select-carrera" name="carrera" required>
+                <option value="" disabled selected>Seleccione carrera</option>
+                <!-- Opciones dinámicas -->
+              </select>
+        
+              <button type="submit">Inscribir</button>
+            </form>
+          </article>
+        </section>
+        
+        <!-- Sección Estadísticas -->
+        <section id="estadisticas">
+          <h2>Estadísticas</h2>
+        
+          <!-- Datos generales -->
+          <article id="generales">
+            <h3>Datos generales</h3>
+            <ul>
+              <li>Promedio de inscriptos por carrera: <span id="promedio">0.00</span></li>
+              <li>Carrera/s con más inscriptos:
+                <ul id="mas-inscriptos"><li>—</li></ul>
+              </li>
+              <li>Carreras sin inscriptos ordenadas por fecha:
+                <ul id="sin-inscriptos"><li>—</li></ul>
+              </li>
+              <li>Porcentaje de corredores de élite: <span id="porcentaje-elite">0%</span></li>
+            </ul>
+          </article>
+        
+          <!-- Consulta de inscriptos -->
+          <article id="consulta">
+            <h3>Consulta de inscriptos</h3>
+        
+            <label for="carrera-consulta">Carrera:</label>
+            <select id="carrera-consulta" required>
+              <option value="" disabled selected>Seleccione carrera</option>
+              <!-- Opciones dinámicas -->
+            </select>
+        
+            <fieldset>
+              <legend>Ordenar por:</legend>
+              <label><input type="radio" name="ordenar" value="nombre" checked> Nombre</label>
+              <label><input type="radio" name="ordenar" value="numero"> Número</label>
+            </fieldset>
+        
+            <h4>Inscriptos</h4>
+            <table>
+              <thead>
+                <tr><th>Nombre</th><th>Edad</th><th>Cédula</th><th>Ficha Médica</th><th>Número</th></tr>
+              </thead>
+              <tbody id="cuerpo-consulta">
+                <!-- Filas dinámicas -->
+              </tbody>
+            </table>
+          </article>
+        
+          <!-- Mapa -->
+          <article id="mapa">
+            <h3>Mapa</h3>
+            <fieldset>
+              <legend>Visualización:</legend>
+              <label><input type="radio" name="visualizacion" value="carrera" checked> Carreras</label>
+              <label><input type="radio" name="visualizacion" value="inscripcion"> Inscripciones</label>
+            </fieldset>
+            <div id="geochart" style="width:100%; height:400px;"></div>
+          </article>
+        </section>
+          
+      </main>
+      <footer>
+          <p>Programación 1 - Obligatorio 1er semestre 2025 - Grupo N1A - Sebastián Khazzaka (233518) - <a href="https://www.linkedin.com/in/sebastián-k-0465171b2/" target="_blank">Link</a></p>
+      </footer>
+      
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+      <script src="js/clases.js"></script>
+      <script src="js/script.js"></script>
+
+  </body>
+  </html>
