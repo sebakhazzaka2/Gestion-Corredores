@@ -32,8 +32,7 @@
     - Diseño **responsive** (mobile-first).
     - Accesibilidad mínima: `alt` en imágenes, foco visible, buen contraste.
 
-    **Repo:** https://github.com/USUARIO/gestion-corredores
-**Demo:** https://USUARIO.github.io/gestion-corredores/
+    **Repo:** https://github.com/sebakhazzaka2/gestion-corredores
 
     ---
     Autor: **Sebastián Khazzaka** (ORT Uruguay)  
